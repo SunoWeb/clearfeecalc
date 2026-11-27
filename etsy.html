@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="robots" content="index, follow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+    body { background-color: #F8FAFC; color: #0F172A; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .card { background: #FFFFFF; border-radius: 1.25rem; border: 1px solid #E2E8F0; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <title>Etsy Seller Fee & Profit Margin Calculator (2026) | ClearFeeCalc</title>
+  <meta name="description" content="Calculate Etsy listing ($0.20), 6.5% transaction, 3%+$0.25 payment processing, and 12%/15% Offsite Ads fees to find your exact net profit and margin." />
+  <link rel="canonical" href="https://clearfeecalc.com/etsy" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 font-extrabold text-slate-900 tracking-tight text-base">
+        <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm font-black">%</span>
+        <span>ClearFeeCalc</span>
+      </a>
+      <span class="text-xs font-semibold text-slate-500 hidden sm:inline">2026 Official Fee Rates · Free & Instant</span>
+    </div>
+    <nav class="max-w-3xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-slate-100">
+      <a href="/" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Compare All</a><a href="/stripe" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Stripe</a><a href="/paypal" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">PayPal</a><span class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold">Etsy</span><a href="/ebay" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">eBay</a>
+    </nav>
+  </header>
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 space-y-6">
+    <section class="space-y-1">
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">Etsy Seller Fee & Profit Calculator</h1>
+      <p class="text-sm text-slate-600">Includes listing ($0.20), 6.5% transaction, 3% + $0.25 US payment processing, and optional Offsite Ads.</p>
+    </section>
+
+    <section class="card p-5 space-y-5">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">Item Price ($)</label>
+          <input id="price" type="number" step="0.01" min="0" value="35" class="w-full h-12 px-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white font-extrabold tabular-nums" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">Shipping Charged ($)</label>
+          <input id="shipCharged" type="number" step="0.01" min="0" value="5" class="w-full h-12 px-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white font-extrabold tabular-nums" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">Item Cost ($)</label>
+          <input id="itemCost" type="number" step="0.01" min="0" value="10" class="w-full h-12 px-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white font-extrabold tabular-nums" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">Actual Shipping ($)</label>
+          <input id="shipCost" type="number" step="0.01" min="0" value="4.50" class="w-full h-12 px-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white font-extrabold tabular-nums" />
+        </div>
+      </div>
+
+      <div>
+        <label for="offsite" class="block text-xs font-bold text-slate-500 mb-1">Offsite Ads Fee</label>
+        <select id="offsite" class="w-full h-11 px-3 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900">
+          <option value="0">None (0%)</option>
+          <option value="0.15">Standard Offsite Ads (15% — under $10k/yr)</option>
+          <option value="0.12">High-Volume Offsite Ads (12% — over $10k/yr)</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center tabular-nums">
+        <div>
+          <p class="text-xs font-bold text-slate-500">Total Etsy Fees</p>
+          <p id="totFees" class="text-xl font-black text-rose-600 mt-1">$0.00</p>
+        </div>
+        <div>
+          <p class="text-xs font-bold text-slate-500">Net Profit</p>
+          <p id="netProfit" class="text-xl font-black text-emerald-600 mt-1">$0.00</p>
+        </div>
+        <div>
+          <p class="text-xs font-bold text-slate-500">Profit Margin</p>
+          <p id="marginPct" class="text-xl font-black text-blue-600 mt-1">0.0%</p>
+        </div>
+      </div>
+
+      <div id="breakdown" class="text-xs text-slate-600 space-y-1.5 border-t border-slate-100 pt-3 tabular-nums"></div>
+    </section>
+  </main>
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-3xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2026 ClearFeeCalc. Independent fee calculator; not affiliated with Stripe, PayPal, Etsy, or eBay.</p>
+      <div class="flex items-center gap-4">
+        <a href="/about" class="hover:text-slate-900">About</a>
+        <a href="/privacy" class="hover:text-slate-900">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const fmt = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function calc() {
+      const price = Math.max(0, parseFloat(document.getElementById('price').value) || 0);
+      const shipCharged = Math.max(0, parseFloat(document.getElementById('shipCharged').value) || 0);
+      const itemCost = Math.max(0, parseFloat(document.getElementById('itemCost').value) || 0);
+      const shipCost = Math.max(0, parseFloat(document.getElementById('shipCost').value) || 0);
+      const offsiteRate = parseFloat(document.getElementById('offsite').value) || 0;
+      const gross = price + shipCharged;
+      const listing = gross > 0 ? 0.20 : 0;
+      const trans = gross * 0.065;
+      const proc = gross > 0 ? (gross * 0.03 + 0.25) : 0;
+      const offsite = gross * offsiteRate;
+      const totFees = listing + trans + proc + offsite;
+      const net = gross - totFees - itemCost - shipCost;
+      const margin = gross > 0 ? (net / gross) * 100 : 0;
+      document.getElementById('totFees').textContent = '-' + fmt(totFees);
+      document.getElementById('netProfit').textContent = fmt(net);
+      document.getElementById('netProfit').className = 'text-xl font-black mt-1 ' + (net >= 0 ? 'text-emerald-600' : 'text-rose-600');
+      document.getElementById('marginPct').textContent = margin.toFixed(1) + '%';
+      document.getElementById('breakdown').innerHTML = `
+        <div class="flex justify-between"><span>Listing Fee</span><span>${fmt(listing)}</span></div>
+        <div class="flex justify-between"><span>Transaction Fee (6.5% on item + shipping)</span><span>${fmt(trans)}</span></div>
+        <div class="flex justify-between"><span>Payment Processing (3% + $0.25)</span><span>${fmt(proc)}</span></div>
+        <div class="flex justify-between"><span>Offsite Ads (${(offsiteRate*100).toFixed(0)}%)</span><span>${fmt(offsite)}</span></div>
+      `;
+    }
+    ['price','shipCharged','itemCost','shipCost','offsite'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>

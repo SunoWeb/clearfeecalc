@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="robots" content="index, follow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+    body { background-color: #F8FAFC; color: #0F172A; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .card { background: #FFFFFF; border-radius: 1.25rem; border: 1px solid #E2E8F0; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <title>Payment & Seller Fee Calculator (Stripe, PayPal, Etsy, eBay) | ClearFeeCalc</title>
+  <meta name="description" content="Compare Stripe, PayPal, Etsy, and eBay fees side-by-side. Instantly calculate net payout and exact reverse-charge amounts to keep 100% of your target." />
+  <link rel="canonical" href="https://clearfeecalc.com/" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 font-extrabold text-slate-900 tracking-tight text-base">
+        <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm font-black">%</span>
+        <span>ClearFeeCalc</span>
+      </a>
+      <span class="text-xs font-semibold text-slate-500 hidden sm:inline">2026 Official Fee Rates · Free & Instant</span>
+    </div>
+    <nav class="max-w-3xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-slate-100">
+      <span class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold">Compare All</span><a href="/stripe" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Stripe</a><a href="/paypal" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">PayPal</a><a href="/etsy" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Etsy</a><a href="/ebay" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">eBay</a>
+    </nav>
+  </header>
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 space-y-6">
+    <section class="space-y-1">
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">Payment & Marketplace Fee Calculator</h1>
+      <p class="text-sm text-slate-600">Enter one amount to compare net payout and reverse-charge pricing across major platforms.</p>
+    </section>
+
+    <section class="card p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+        <div class="flex-1">
+          <label for="hubAmount" class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1.5">Transaction / Target Amount (USD)</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-extrabold text-slate-400">$</span>
+            <input id="hubAmount" type="number" step="0.01" min="0" value="100" class="w-full h-14 pl-9 pr-4 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-2xl font-black tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+        </div>
+        <div class="flex gap-1.5 flex-wrap">
+          <button type="button" data-preset="50" class="px-3 h-10 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-bold tabular-nums">$50</button>
+          <button type="button" data-preset="100" class="px-3 h-10 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-bold tabular-nums">$100</button>
+          <button type="button" data-preset="500" class="px-3 h-10 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-bold tabular-nums">$500</button>
+          <button type="button" data-preset="1000" class="px-3 h-10 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-bold tabular-nums">$1,000</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto pt-2">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs uppercase text-slate-500">
+              <th class="py-2.5 pr-3">Platform</th>
+              <th class="py-2.5 px-2">Standard Rate</th>
+              <th class="py-2.5 px-2 text-right">Total Fee</th>
+              <th class="py-2.5 px-2 text-right">You Keep</th>
+              <th class="py-2.5 pl-2 text-right">Charge to Keep Target</th>
+            </tr>
+          </thead>
+          <tbody id="hubTableBody" class="divide-y divide-slate-100 tabular-nums"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <a href="/stripe" class="card p-5 hover:border-blue-400 transition block space-y-1">
+        <p class="text-base font-extrabold text-slate-900">Stripe Fee Calculator →</p>
+        <p class="text-xs text-slate-600">Domestic 2.9%+$0.30, international cards (+1.5%), currency conversion (+1%), and reverse invoicing.</p>
+      </a>
+      <a href="/paypal" class="card p-5 hover:border-blue-400 transition block space-y-1">
+        <p class="text-base font-extrabold text-slate-900">PayPal Fee Calculator →</p>
+        <p class="text-xs text-slate-600">Goods & Services (2.99%+$0.49), commercial invoices (3.49%+$0.49), micropayments, and cross-border fees.</p>
+      </a>
+      <a href="/etsy" class="card p-5 hover:border-blue-400 transition block space-y-1">
+        <p class="text-base font-extrabold text-slate-900">Etsy Seller Margin Calculator →</p>
+        <p class="text-xs text-slate-600">Listing ($0.20), 6.5% transaction, 3%+$0.25 processing, and 12%/15% Offsite Ads profit breakdown.</p>
+      </a>
+      <a href="/ebay" class="card p-5 hover:border-blue-400 transition block space-y-1">
+        <p class="text-base font-extrabold text-slate-900">eBay Final Value Fee Calculator →</p>
+        <p class="text-xs text-slate-600">Category-specific final value fees (13.25%+$0.30), promoted listings, shipping, and net margin.</p>
+      </a>
+    </section>
+  </main>
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-3xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2026 ClearFeeCalc. Independent fee calculator; not affiliated with Stripe, PayPal, Etsy, or eBay.</p>
+      <div class="flex items-center gap-4">
+        <a href="/about" class="hover:text-slate-900">About</a>
+        <a href="/privacy" class="hover:text-slate-900">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const PLATFORMS = [
+      { name: 'Stripe (Domestic)', href: '/stripe', rateLabel: '2.9% + $0.30', pct: 0.029, fix: 0.30 },
+      { name: 'PayPal (Goods & Services)', href: '/paypal', rateLabel: '2.99% + $0.49', pct: 0.0299, fix: 0.49 },
+      { name: 'PayPal (Invoice / Checkout)', href: '/paypal', rateLabel: '3.49% + $0.49', pct: 0.0349, fix: 0.49 },
+      { name: 'Etsy (US Seller)', href: '/etsy', rateLabel: '9.5% + $0.45', pct: 0.095, fix: 0.45 },
+      { name: 'eBay (Most Categories)', href: '/ebay', rateLabel: '13.25% + $0.30', pct: 0.1325, fix: 0.30 }
+    ];
+    const fmt = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function render() {
+      const amt = Math.max(0, parseFloat(document.getElementById('hubAmount').value) || 0);
+      document.getElementById('hubTableBody').innerHTML = PLATFORMS.map(p => {
+        const fee = amt > 0 ? (amt * p.pct + p.fix) : 0;
+        const net = Math.max(0, amt - fee);
+        const rev = amt > 0 ? (amt + p.fix) / (1 - p.pct) : 0;
+        return `<tr>
+          <td class="py-3 pr-3 font-bold text-slate-900"><a href="${p.href}" class="hover:text-blue-600">${p.name}</a></td>
+          <td class="py-3 px-2 text-xs text-slate-500">${p.rateLabel}</td>
+          <td class="py-3 px-2 text-right font-semibold text-rose-600">-${fmt(fee)}</td>
+          <td class="py-3 px-2 text-right font-extrabold text-slate-900">${fmt(net)}</td>
+          <td class="py-3 pl-2 text-right font-extrabold text-blue-600">${fmt(rev)}</td>
+        </tr>`;
+      }).join('');
+    }
+    document.getElementById('hubAmount').addEventListener('input', render);
+    document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('hubAmount').value = b.dataset.preset; render();
+    }));
+    render();
+  </script>
+</body>
+</html>
