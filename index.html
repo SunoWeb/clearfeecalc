@@ -13,11 +13,11 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
-  <title>Payment & Seller Fee Calculator (Stripe, PayPal, Etsy, eBay) | ClearFeeCalc</title>
-  <meta name="description" content="Compare Stripe, PayPal, Etsy, and eBay fees side-by-side. Instantly calculate net payout and exact reverse-charge amounts to keep 100% of your target." />
-  <link rel="canonical" href="https://clearfeecalc.com/" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2630289671018375"
      crossorigin="anonymous"></script>
+  <title>Payment & Seller Fee Calculator (Stripe, PayPal, Shopify, Etsy, eBay, Upwork) | ClearFeeCalc</title>
+  <meta name="description" content="Compare Stripe, PayPal, Shopify, Square, Etsy, eBay, Upwork, Fiverr, and Gumroad fees side-by-side. Instantly calculate net payout and exact reverse-charge pricing." />
+  <link rel="canonical" href="https://clearfeecalc.com/" />
 </head>
 <body class="min-h-screen flex flex-col">
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
@@ -29,13 +29,13 @@
       <span class="text-xs font-semibold text-slate-500 hidden sm:inline">2026 Official Fee Rates · Free & Instant</span>
     </div>
     <nav class="max-w-3xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-slate-100">
-      <span class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold">Compare All</span><a href="/stripe" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Stripe</a><a href="/paypal" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">PayPal</a><a href="/etsy" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Etsy</a><a href="/ebay" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">eBay</a>
+      <span class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold">Compare All</span><a href="/stripe" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Stripe</a><a href="/paypal" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">PayPal</a><a href="/shopify" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Shopify</a><a href="/square" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Square</a><a href="/etsy" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Etsy</a><a href="/ebay" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">eBay</a><a href="/upwork" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Upwork</a><a href="/fiverr" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Fiverr</a><a href="/gumroad" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Gumroad</a>
     </nav>
   </header>
   <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 space-y-6">
     <section class="space-y-1">
       <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">Payment & Marketplace Fee Calculator</h1>
-      <p class="text-sm text-slate-600">Enter one amount to compare net payout and reverse-charge pricing across major platforms.</p>
+      <p class="text-sm text-slate-600">Enter one amount to compare net payout and reverse-charge pricing across 9 major platforms.</p>
     </section>
 
     <section class="card p-5 space-y-4">
@@ -71,28 +71,53 @@
       </div>
     </section>
 
-    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <a href="/stripe" class="card p-5 hover:border-blue-400 transition block space-y-1">
-        <p class="text-base font-extrabold text-slate-900">Stripe Fee Calculator →</p>
-        <p class="text-xs text-slate-600">Domestic 2.9%+$0.30, international cards (+1.5%), currency conversion (+1%), and reverse invoicing.</p>
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <a href="/stripe" class="card p-4 hover:border-blue-400 transition block space-y-1">
+        <p class="text-sm font-extrabold text-slate-900">Stripe Calculator →</p>
+        <p class="text-xs text-slate-600">2.9%+$0.30, international & ACH reverse invoicing.</p>
       </a>
-      <a href="/paypal" class="card p-5 hover:border-blue-400 transition block space-y-1">
-        <p class="text-base font-extrabold text-slate-900">PayPal Fee Calculator →</p>
-        <p class="text-xs text-slate-600">Goods & Services (2.99%+$0.49), commercial invoices (3.49%+$0.49), micropayments, and cross-border fees.</p>
+      <a href="/paypal" class="card p-4 hover:border-blue-400 transition block space-y-1">
+        <p class="text-sm font-extrabold text-slate-900">PayPal Calculator →</p>
+        <p class="text-xs text-slate-600">Goods & Services, Invoices, and cross-border rates.</p>
       </a>
-      <a href="/etsy" class="card p-5 hover:border-blue-400 transition block space-y-1">
-        <p class="text-base font-extrabold text-slate-900">Etsy Seller Margin Calculator →</p>
-        <p class="text-xs text-slate-600">Listing ($0.20), 6.5% transaction, 3%+$0.25 processing, and 12%/15% Offsite Ads profit breakdown.</p>
+      <a href="/shopify" class="card p-4 hover:border-blue-400 transition block space-y-1">
+        <p class="text-sm font-extrabold text-slate-900">Shopify Calculator →</p>
+        <p class="text-xs text-slate-600">Basic, Grow, Advanced & 3rd-party gateway fees.</p>
       </a>
-      <a href="/ebay" class="card p-5 hover:border-blue-400 transition block space-y-1">
-        <p class="text-base font-extrabold text-slate-900">eBay Final Value Fee Calculator →</p>
-        <p class="text-xs text-slate-600">Category-specific final value fees (13.25%+$0.30), promoted listings, shipping, and net margin.</p>
+      <a href="/square" class="card p-4 hover:border-blue-400 transition block space-y-1">
+        <p class="text-sm font-extrabold text-slate-900">Square Calculator →</p>
+        <p class="text-xs text-slate-600">In-person POS, online, keyed-in & invoice fees.</p>
       </a>
+      <a href="/etsy" class="card p-4 hover:border-blue-400 transition block space-y-1">
+        <p class="text-sm font-extrabold text-slate-900">Etsy Calculator →</p>
+        <p class="text-xs text-slate-600">Listing, 6.5% transaction, processing & Offsite Ads.</p>
+      </a>
+      <a href="/ebay" class="card p-4 hover:border-blue-400 transition block space-y-1">
+        <p class="text-sm font-extrabold text-slate-900">eBay Calculator →</p>
+        <p class="text-xs text-slate-600">Category final value fees & promoted listing margin.</p>
+      </a>
+      <a href="/upwork" class="card p-4 hover:border-blue-400 transition block space-y-1">
+        <p class="text-sm font-extrabold text-slate-900">Upwork Calculator →</p>
+        <p class="text-xs text-slate-600">10% flat freelancer fee & exact quote reverse math.</p>
+      </a>
+      <a href="/fiverr" class="card p-4 hover:border-blue-400 transition block space-y-1">
+        <p class="text-sm font-extrabold text-slate-900">Fiverr Calculator →</p>
+        <p class="text-xs text-slate-600">20% seller commission & gig pricing reverse tool.</p>
+      </a>
+      <a href="/gumroad" class="card p-4 hover:border-blue-400 transition block space-y-1">
+        <p class="text-sm font-extrabold text-slate-900">Gumroad Calculator →</p>
+        <p class="text-xs text-slate-600">10% flat + card processing & 30% Discover fees.</p>
+      </a>
+    </section>
+
+    <section class="card p-5 space-y-3 text-sm text-slate-600 leading-relaxed">
+      <h2 class="text-base font-extrabold text-slate-900">Why Use a Reverse Fee Calculator?</h2>
+      <p>Most payment processors and freelance marketplaces deduct their percentage fee from the <strong>total gross amount</strong> charged to the buyer. If you want to keep $1,000 net on a 2.9% + $0.30 rate, simply adding $29.30 leaves you short because the processor also charges 2.9% on that extra $29.30. ClearFeeCalc automatically computes the exact gross price using <code>(Target + Fixed Fee) ÷ (1 − Percentage Rate)</code> so your net payout matches your target to the cent.</p>
     </section>
   </main>
   <footer class="border-t border-slate-200 bg-white mt-auto">
     <div class="max-w-3xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-      <p>© 2026 ClearFeeCalc. Independent fee calculator; not affiliated with Stripe, PayPal, Etsy, or eBay.</p>
+      <p>© 2026 ClearFeeCalc. Independent fee calculator; not affiliated with any payment processor or marketplace.</p>
       <div class="flex items-center gap-4">
         <a href="/about" class="hover:text-slate-900">About</a>
         <a href="/privacy" class="hover:text-slate-900">Privacy Policy</a>
@@ -101,11 +126,15 @@
   </footer>
   <script>
     const PLATFORMS = [
-      { name: 'Stripe (Domestic)', href: '/stripe', rateLabel: '2.9% + $0.30', pct: 0.029, fix: 0.30 },
+      { name: 'Square (In-Person POS)', href: '/square', rateLabel: '2.6% + $0.10', pct: 0.026, fix: 0.10 },
+      { name: 'Stripe (Domestic Card)', href: '/stripe', rateLabel: '2.9% + $0.30', pct: 0.029, fix: 0.30 },
+      { name: 'Shopify Payments (Basic)', href: '/shopify', rateLabel: '2.9% + $0.30', pct: 0.029, fix: 0.30 },
       { name: 'PayPal (Goods & Services)', href: '/paypal', rateLabel: '2.99% + $0.49', pct: 0.0299, fix: 0.49 },
-      { name: 'PayPal (Invoice / Checkout)', href: '/paypal', rateLabel: '3.49% + $0.49', pct: 0.0349, fix: 0.49 },
       { name: 'Etsy (US Seller)', href: '/etsy', rateLabel: '9.5% + $0.45', pct: 0.095, fix: 0.45 },
-      { name: 'eBay (Most Categories)', href: '/ebay', rateLabel: '13.25% + $0.30', pct: 0.1325, fix: 0.30 }
+      { name: 'Upwork (Freelancer)', href: '/upwork', rateLabel: '10.0%', pct: 0.10, fix: 0.00 },
+      { name: 'Gumroad (Direct Sale)', href: '/gumroad', rateLabel: '12.9% + $0.30', pct: 0.129, fix: 0.30 },
+      { name: 'eBay (Most Categories)', href: '/ebay', rateLabel: '13.25% + $0.30', pct: 0.1325, fix: 0.30 },
+      { name: 'Fiverr (Seller)', href: '/fiverr', rateLabel: '20.0%', pct: 0.20, fix: 0.00 }
     ];
     const fmt = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     function render() {

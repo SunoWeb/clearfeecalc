@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="robots" content="index, follow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+    body { background-color: #F8FAFC; color: #0F172A; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .card { background: #FFFFFF; border-radius: 1.25rem; border: 1px solid #E2E8F0; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2630289671018375"
+     crossorigin="anonymous"></script>
+  <title>Fiverr Seller Fee & Gig Pricing Calculator (2026) | ClearFeeCalc</title>
+  <meta name="description" content="Calculate Fiverr's 20% seller commission on gigs and tips, and find the exact gig price to keep your target net earnings." />
+  <link rel="canonical" href="https://clearfeecalc.com/fiverr" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 font-extrabold text-slate-900 tracking-tight text-base">
+        <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm font-black">%</span>
+        <span>ClearFeeCalc</span>
+      </a>
+      <span class="text-xs font-semibold text-slate-500 hidden sm:inline">2026 Official Fee Rates · Free & Instant</span>
+    </div>
+    <nav class="max-w-3xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-slate-100">
+      <a href="/" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Compare All</a><a href="/stripe" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Stripe</a><a href="/paypal" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">PayPal</a><a href="/shopify" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Shopify</a><a href="/square" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Square</a><a href="/etsy" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Etsy</a><a href="/ebay" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">eBay</a><a href="/upwork" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Upwork</a><span class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold">Fiverr</span><a href="/gumroad" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Gumroad</a>
+    </nav>
+  </header>
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 space-y-6">
+    <section class="space-y-1">
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">Fiverr Seller Fee Calculator</h1>
+      <p class="text-sm text-slate-600">See your exact net earnings after Fiverr's 20% seller commission and price your gigs accurately.</p>
+    </section>
+
+    <section class="card p-5 space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="amount" class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Amount (USD)</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-extrabold text-slate-400">$</span>
+            <input id="amount" type="number" step="0.01" min="0" value="100" class="w-full h-14 pl-9 pr-4 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-2xl font-black tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+        </div>
+        <div>
+          <label for="ratePreset" class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Fiverr Commission Type</label>
+          <select id="ratePreset" class="w-full h-14 px-3 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
+            <option value="20.0,0.00">Standard Fiverr Seller Commission (20%)</option>
+            <option value="20.0,3.00">20% Commission + Payoneer/Bank Withdrawal ($3)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+          <p class="text-xs font-bold uppercase text-slate-500">If gig price is <span id="lblFwdAmt">$0.00</span></p>
+          <div class="flex justify-between text-sm"><span class="text-slate-600">Platform Fee</span><span id="fwdFee" class="font-bold text-rose-600 tabular-nums">-$0.00</span></div>
+          <div class="flex justify-between items-baseline pt-2 border-t border-slate-200">
+            <span class="text-sm font-bold text-slate-700">You Keep</span>
+            <span id="fwdNet" class="text-2xl font-black text-slate-900 tabular-nums">$0.00</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-blue-50/60 border border-blue-200 p-4 space-y-2">
+          <p class="text-xs font-bold uppercase text-blue-700">To earn <span id="lblRevAmt">$0.00</span> net</p>
+          <div class="flex justify-between text-sm"><span class="text-slate-600">Fee Covered</span><span id="revFee" class="font-bold text-blue-700 tabular-nums">$0.00</span></div>
+          <div class="flex justify-between items-baseline pt-2 border-t border-blue-200">
+            <span class="text-sm font-bold text-blue-900">Set Gig Price At</span>
+            <span id="revAsk" class="text-2xl font-black text-blue-700 tabular-nums">$0.00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card p-5 space-y-3 text-sm text-slate-600 leading-relaxed">
+      <h2 class="text-base font-extrabold text-slate-900">Fiverr 20% Commission & Reverse Pricing</h2>
+      <p>Fiverr deducts a flat <strong>20% commission</strong> from every completed order, gig extra, and client tip—leaving sellers with 80% of the order total.</p>
+      <p>Because Fiverr takes 20% of the gross price, you must multiply your desired net payout by <strong>1.25</strong> (divide by <code>0.80</code>) to cover the fee. For example, to net $100, set your gig price to <strong>$125.00</strong>.</p>
+    </section>
+  </main>
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-3xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2026 ClearFeeCalc. Independent fee calculator; not affiliated with any payment processor or marketplace.</p>
+      <div class="flex items-center gap-4">
+        <a href="/about" class="hover:text-slate-900">About</a>
+        <a href="/privacy" class="hover:text-slate-900">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const fmt = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function calc() {
+      const amt = Math.max(0, parseFloat(document.getElementById('amount').value) || 0);
+      const [pctRaw, fix] = document.getElementById('ratePreset').value.split(',').map(Number);
+      const pct = pctRaw / 100;
+      const fwdFee = amt > 0 ? (amt * pct + fix) : 0;
+      const fwdNet = Math.max(0, amt - fwdFee);
+      const revAsk = amt > 0 ? (amt + fix) / (1 - pct) : 0;
+      const revFee = Math.max(0, revAsk - amt);
+      document.getElementById('lblFwdAmt').textContent = fmt(amt);
+      document.getElementById('lblRevAmt').textContent = fmt(amt);
+      document.getElementById('fwdFee').textContent = '-' + fmt(fwdFee);
+      document.getElementById('fwdNet').textContent = fmt(fwdNet);
+      document.getElementById('revFee').textContent = fmt(revFee);
+      document.getElementById('revAsk').textContent = fmt(revAsk);
+    }
+    document.getElementById('amount').addEventListener('input', calc);
+    document.getElementById('ratePreset').addEventListener('change', calc);
+    calc();
+  </script>
+</body>
+</html>
