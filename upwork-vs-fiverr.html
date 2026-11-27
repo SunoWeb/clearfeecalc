@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="robots" content="index, follow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+    body { background-color: #F8FAFC; color: #0F172A; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .card { background: #FFFFFF; border-radius: 1.25rem; border: 1px solid #E2E8F0; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2630289671018375"
+     crossorigin="anonymous"></script>
+  <title>Upwork vs Fiverr Freelancer Fee Comparison (2026) | ClearFeeCalc</title>
+  <meta name="description" content="Compare Upwork's 10% flat freelancer fee vs Fiverr's 20% seller commission. See exact take-home pay and reverse quote amounts side-by-side." />
+  <link rel="canonical" href="https://clearfeecalc.com/upwork-vs-fiverr" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 font-extrabold text-slate-900 tracking-tight text-base">
+        <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm font-black">%</span>
+        <span>ClearFeeCalc</span>
+      </a>
+      <span class="text-xs font-semibold text-slate-500 hidden sm:inline">2026 Official Fee Rates · Free & Instant</span>
+    </div>
+    <nav class="max-w-3xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-slate-100">
+      <a href="/" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Compare All</a><a href="/stripe" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Stripe</a><a href="/paypal" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">PayPal</a><a href="/shopify" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Shopify</a><a href="/square" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Square</a><a href="/etsy" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Etsy</a><a href="/ebay" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">eBay</a><a href="/upwork" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Upwork</a><a href="/fiverr" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Fiverr</a><a href="/gumroad" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Gumroad</a>
+    </nav>
+  </header>
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 space-y-6">
+    <section class="space-y-1">
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">Upwork vs Fiverr Fee Comparison</h1>
+      <p class="text-sm text-slate-600">Compare freelancer take-home pay and required client quotes on Upwork (10%) vs Fiverr (20%).</p>
+    </section>
+
+    <section class="card p-5 space-y-5">
+      <div>
+        <label for="amt" class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Project Value / Target Earnings (USD)</label>
+        <div class="relative">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-extrabold text-slate-400">$</span>
+          <input id="amt" type="number" step="10" min="0" value="1000" class="w-full h-14 pl-9 pr-4 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-2xl font-black tabular-nums" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 tabular-nums">
+        <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 space-y-2">
+          <p class="text-sm font-extrabold text-emerald-950">Upwork (10% Flat Fee)</p>
+          <div class="flex justify-between text-sm"><span class="text-slate-600">Fee deducted</span><span id="uFee" class="font-bold text-rose-600">-$100.00</span></div>
+          <div class="flex justify-between text-sm"><span class="text-slate-600">You take home</span><span id="uNet" class="font-extrabold text-slate-900">$900.00</span></div>
+          <div class="flex justify-between text-xs pt-2 border-t border-emerald-200 text-emerald-900"><span>Quote to keep target</span><span id="uRev" class="font-extrabold">$1,111.11</span></div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+          <p class="text-sm font-extrabold text-slate-900">Fiverr (20% Commission)</p>
+          <div class="flex justify-between text-sm"><span class="text-slate-600">Fee deducted</span><span id="fFee" class="font-bold text-rose-600">-$200.00</span></div>
+          <div class="flex justify-between text-sm"><span class="text-slate-600">You take home</span><span id="fNet" class="font-extrabold text-slate-900">$800.00</span></div>
+          <div class="flex justify-between text-xs pt-2 border-t border-slate-200 text-slate-700"><span>Price gig to keep target</span><span id="fRev" class="font-extrabold">$1,250.00</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card p-5 space-y-3 text-sm text-slate-600 leading-relaxed">
+      <h2 class="text-base font-extrabold text-slate-900">Why Upwork Keeps 10% More of Your Earnings</h2>
+      <p>Upwork takes a flat <strong>10%</strong> from freelancers, whereas Fiverr deducts <strong>20%</strong> on every order and tip. On a $1,000 project, you keep $100 more on Upwork—and if you want to net $1,000, you only need to quote $1,111.11 on Upwork vs $1,250.00 on Fiverr. Use our <a href="/upwork" class="text-blue-600 font-semibold hover:underline">Upwork Calculator</a> or <a href="/fiverr" class="text-blue-600 font-semibold hover:underline">Fiverr Calculator</a> for withdrawal fee adjustments.</p>
+    </section>
+  </main>
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-3xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2026 ClearFeeCalc. Independent fee calculator; not affiliated with any payment processor or marketplace.</p>
+      <div class="flex items-center gap-4">
+        <a href="/about" class="hover:text-slate-900">About</a>
+        <a href="/privacy" class="hover:text-slate-900">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const fmt = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function calc() {
+      const amt = Math.max(0, parseFloat(document.getElementById('amt').value) || 0);
+      document.getElementById('uFee').textContent = '-' + fmt(amt * 0.10);
+      document.getElementById('uNet').textContent = fmt(amt * 0.90);
+      document.getElementById('uRev').textContent = fmt(amt / 0.90);
+      document.getElementById('fFee').textContent = '-' + fmt(amt * 0.20);
+      document.getElementById('fNet').textContent = fmt(amt * 0.80);
+      document.getElementById('fRev').textContent = fmt(amt / 0.80);
+    }
+    document.getElementById('amt').addEventListener('input', calc);
+    calc();
+  </script>
+</body>
+</html>
